@@ -4,47 +4,54 @@
 
 ## 运行示例
 
-用 Xcode 打开 [示例工程](Example/MKSwitchExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。工程通过相对路径引用本地包。[查看完整示例](Example/MKSwitchExample.swift)。
+克隆仓库后，在 Xcode 打开 [MKSwitchExample.xcodeproj](Example/MKSwitchExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/MKSwitchExample.swift) 中查看完整实现。
 
-点击或拖动开关，控制台会打印新状态。程序赋值用 setOn(_:animated:)。默认触觉为轻触，可将 feedback 设为空闭包来关闭，或注入 MKHapticManager 的回调。
+UIKit 演示开关颜色、图片、渐变、尺寸和禁用状态。点击或拖动开关观察事件，也可对比两种代码切换方式。
 
-## Swift Package Manager
+<img src="Docs/MKSwitch1.jpg" width="275" alt="MKSwitch 示例">
 
-本地开发时在 Xcode 中选择 File → Add Package Dependencies → Add Local，选择本仓库根目录并勾选 `MKSwitch`。使用远程版本时，添加以下依赖，并在目标的 dependencies 中添加 `.product(name: "MKSwitch", package: "MKSwitch")`。
+## 集成
+
+### Swift Package Manager
+
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKSwitch.git`，选择分支 `main`，将 `MKSwitch` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
-.package(url: "https://github.com/Fushanshui-j/MKSwitch.git", from: "1.0.0")
+// Package.dependencies
+.package(url: "https://github.com/Fushanshui-j/MKSwitch.git", branch: "main")
+
+// target.dependencies
+.product(name: "MKSwitch", package: "MKSwitch")
 ```
 
-## CocoaPods
-
-在 Podfile 的应用 target 内添加以下一行，按实际目录调整路径，再运行 `pod install` 并打开生成的 workspace。
+### CocoaPods
 
 ```ruby
-pod 'MKSwitch', :path => '../MKSwitch'
-# 使用远程版本时，可将上面一行替换成下面一行
-# pod 'MKSwitch', :git => 'https://github.com/Fushanshui-j/MKSwitch.git', :tag => '1.0.0'
+pod 'MKSwitch', :git => 'https://github.com/Fushanshui-j/MKSwitch.git', :branch => 'main'
 ```
 
-依赖情况：仅使用系统框架。
+执行 `pod install` 后打开工作区。两种方式任选其一。
 
-## 使用片段
+## UIKit 用法
 
 ```swift
 import MKSwitch
 
 let toggle = MKSwitch(frame: .zero)
 toggle.onTintColor = .systemTeal
+toggle.tintColor = .systemGray4
+toggle.thumbTintColor = .white
 toggle.setOn(true, animated: false)
 toggle.addAction(UIAction { [weak toggle] _ in
-    print(toggle?.isOn == true ? "已开启" : "已关闭")
+    print(toggle?.isOn == true ? "开启" : "关闭")
 }, for: .valueChanged)
 ```
 
-## 作者
+- 用户点击或拖动并改变状态时触发 `.valueChanged` 和 `feedback`。直接设置 `isOn` 或调用 `setOn(_:animated:)` 只更新状态与外观。
+- 用 `onImage` 和 `offImage` 替换轨道背景颜色，`thumbImage` 替换滑块颜色。示例用渐变图片演示两种轨道状态。
+- 支持固有尺寸和宽高约束。`isEnabled = false` 可禁止操作。
+- 默认轻触反馈，设置 `toggle.feedback = {}` 可以关闭。若项目另行集成 MKHapticManager，可在此闭包中调用 `MKHapticManager.shared.triggerHaptic(.light)`。
 
-[Fushanshui](https://github.com/Fushanshui-j)
+## 作者与许可
 
-## 许可
-
-见 [LICENSE](LICENSE)。
+[Fushanshui](https://github.com/Fushanshui-j) · [LICENSE](LICENSE)
