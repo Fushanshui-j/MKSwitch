@@ -124,7 +124,7 @@ public class MKSwitch: UIControl {
     }
 
     /// 当前界面布局方向是否为从右向左。
-    private var isRightToLeft: Bool {
+    private var mk_isRightToLeft: Bool {
         effectiveUserInterfaceLayoutDirection == .rightToLeft
     }
 
@@ -410,7 +410,7 @@ public class MKSwitch: UIControl {
 
     /// 返回指定状态在当前布局方向下对应的滑块端点。
     private func thumbOriginX(for isOn: Bool) -> CGFloat {
-        let usesMaximumOrigin = isRightToLeft ? !isOn : isOn
+        let usesMaximumOrigin = mk_isRightToLeft ? !isOn : isOn
         return usesMaximumOrigin ? maximumThumbOriginX : minimumThumbOriginX
     }
 
@@ -419,7 +419,7 @@ public class MKSwitch: UIControl {
         let travelDistance = maximumThumbOriginX - minimumThumbOriginX
         guard travelDistance > 0 else { return trackingInitialIsOn }
         let progress = (originX - minimumThumbOriginX) / travelDistance
-        return isRightToLeft ? progress < 0.5 : progress >= 0.5
+        return mk_isRightToLeft ? progress < 0.5 : progress >= 0.5
     }
 
     // MARK: - Accessibility
