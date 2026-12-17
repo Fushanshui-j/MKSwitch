@@ -4,7 +4,7 @@
 
 ## 运行示例
 
-克隆仓库后，在 Xcode 打开 [MKSwitchExample.xcodeproj](Example/MKSwitchExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例直接引用本地 Package，可在 [示例源码](Example/MKSwitchExample.swift) 中查看完整实现。
+克隆仓库后，在 Xcode 打开 [MKSwitchExample.xcodeproj](Example/MKSwitchExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/MKSwitchExample.swift) 中查看完整实现。
 
 UIKit 演示开关颜色、图片、渐变、尺寸和禁用状态。点击或拖动开关观察事件，也可对比两种代码切换方式。
 
