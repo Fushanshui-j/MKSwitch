@@ -109,6 +109,14 @@ final class MKDemoController: MKGallery {
         large.heightAnchor.constraint(equalToConstant: 40).isActive = true
         add("不可操作", "lock.fill", .systemGray, false).isEnabled = false
 
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "还原", primaryAction: UIAction { [weak self] _ in
+            self?.master.setOn(true, animated: true)
+            silent.setOn(false, animated: true)
+            thumb.setOn(true, animated: true)
+            image.setOn(true, animated: true)
+            large.setOn(true, animated: true)
+            self?.status.text = "已还原默认设置，没有发送 valueChanged。"
+        })
         section("控制消息通知")
         row([action("动画切换") { [weak self] in self?.flip(true) },
              action("立即切换") { [weak self] in self?.flip(false) }])

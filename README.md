@@ -2,13 +2,32 @@
 
 支持图片、颜色、拖动与触觉反馈的 UIKit 开关。支持 iOS 16+，使用 Swift 6.2 或更高版本的工具链。
 
-## 运行示例
+## 运行完整示例
 
-克隆仓库后，在 Xcode 打开 [MKSwitchExample.xcodeproj](Example/MKSwitchExample.xcodeproj)，选择 iPhone 模拟器或真机，按 ⌘R。示例工程已配置好组件依赖，可在 [示例源码](Example/MKSwitchExample.swift) 中查看完整实现。
+```bash
+git clone https://github.com/Fushanshui-j/MKSwitch.git
+open MKSwitch/Example/MKSwitchExample.xcodeproj
+```
 
-UIKit 演示开关颜色、图片、渐变、尺寸和禁用状态。点击或拖动开关观察事件，也可对比两种代码切换方式。
+用支持 Swift 6.2 的 Xcode 打开[示例工程](Example/MKSwitchExample.xcodeproj)，选择 **MKSwitchExample** 和 iOS 16 或更高版本的 iPhone 模拟器，按 **⌘R**。工程直接引用仓库内的组件源码。首次解析第三方依赖时需要联网，真机运行还需选择签名团队。
 
-<img src="Docs/MKSwitch1.jpg" width="275" alt="MKSwitch 示例">
+[查看完整示例源码](Example/Example.swift) · 集成到已有 App 时，只需参考页面和调用逻辑，保留自己项目的 App 入口。
+
+<img src="Docs/MKSwitch1.jpg" width="280" alt="MKSwitch 示例在 iPhone 模拟器中的运行效果">
+
+### 操作步骤与预期结果
+
+示例把业务开关、外观选项和事件日志放在同一页。点「还原」会用 setOn 恢复各控件的初始值，状态栏会显示本次是代码回填。
+
+| 要验证的能力 | 在示例中怎么做 |
+| --- | --- |
+| 区分输入与回填 | 点击消息通知，看底部事件；再点立即切换，对比日志 |
+| 拖动与禁用 | 慢慢拖过滑轨中点再放开，然后尝试拖动灰色开关 |
+| 滑块与轨道 | 比较夜间阅读的月亮滑块和渐变背景的两张轨道图 |
+| 反馈 | 在真机上对比普通开关与静音模式。静音模式传入空 feedback 闭包 |
+| 自适应 | 在不同窗口宽度下观察自定义尺寸开关和右侧对齐 |
+
+`add` 负责绑定控件事件，`flip` 只修改消息通知。需要保存用户偏好时，在事件回调里持久化，重新进入页面时再回填。
 
 ## 案例演练 · 区分用户操作与代码回填
 
