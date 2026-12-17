@@ -14,11 +14,11 @@ UIKit 演示开关颜色、图片、渐变、尺寸和禁用状态。点击或�
 
 ### Swift Package Manager
 
-在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKSwitch.git`，选择分支 `main`，将 `MKSwitch` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKSwitch.git`，选择分支 `master`，将 `MKSwitch` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
 ```swift
 // Package.dependencies
-.package(url: "https://github.com/Fushanshui-j/MKSwitch.git", branch: "main")
+.package(url: "https://github.com/Fushanshui-j/MKSwitch.git", branch: "master")
 
 // target.dependencies
 .product(name: "MKSwitch", package: "MKSwitch")
@@ -27,7 +27,7 @@ UIKit 演示开关颜色、图片、渐变、尺寸和禁用状态。点击或�
 ### CocoaPods
 
 ```ruby
-pod 'MKSwitch', :git => 'https://github.com/Fushanshui-j/MKSwitch.git', :branch => 'main'
+pod 'MKSwitch', :git => 'https://github.com/Fushanshui-j/MKSwitch.git', :branch => 'master'
 ```
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
