@@ -288,6 +288,7 @@ public class MKSwitch: UIControl {
 
     /// 将滑块移动到当前提交状态对应的端点，并按需执行位移动画。
     private func updateThumbPosition(animated: Bool) {
+        guard let thumbLeftConstraint else { return }
         contentView.layoutIfNeeded()
         thumbLeftConstraint.constant = thumbOriginX(for: isOn)
 
@@ -349,7 +350,7 @@ public class MKSwitch: UIControl {
 
     /// 跟随手指连续移动滑块，并在越过中点时预览对应的背景状态。
     public override func continueTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
-        guard isEnabled else {
+        guard isEnabled, trackingPreviewIsOn != nil else {
             restoreTrackingState(animated: true)
             return false
         }
@@ -368,7 +369,7 @@ public class MKSwitch: UIControl {
     /// 结束触摸：点击时反转状态，拖动时提交滑块所在半区对应的状态。
     public override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
         defer { super.endTracking(touch, with: event) }
-        guard isEnabled, let touch else {
+        guard isEnabled, trackingPreviewIsOn != nil, let touch else {
             restoreTrackingState(animated: true)
             return
         }
