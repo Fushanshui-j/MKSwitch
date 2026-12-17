@@ -10,6 +10,20 @@ UIKit 演示开关颜色、图片、渐变、尺寸和禁用状态。点击或�
 
 <img src="Docs/MKSwitch1.jpg" width="275" alt="MKSwitch 示例">
 
+## 案例演练 · 区分用户操作与代码回填
+
+| 操作 | 界面变化 | 是否收到 valueChanged |
+| --- | --- | --- |
+| 点「消息通知」 | 滑块移动，底部显示开启或关闭 | 是 |
+| 将滑块拖到另一端并松手 | 状态改变，底部更新提示 | 是 |
+| 点「动画切换」 | 「消息通知」带动画切换 | 否 |
+| 点「立即切换」 | 「消息通知」直接切换 | 否 |
+| 点「不可操作」 | 保持禁用 | 否 |
+
+**保存设置的做法**　进入页面时用 `setOn(_:animated:)` 回填服务端的值，在 `.valueChanged` 中提交用户的新选择。保存期间可以暂时禁用控件，失败时再用 `setOn` 恢复旧值。这样回滚不会重复请求接口。
+
+「夜间阅读」适合查看滑块图片，「渐变背景」展示轨道图片。设置图片后若调整颜色没有视觉变化，先清除对应的图片。
+
 ## 集成
 
 ### Swift Package Manager
@@ -34,7 +48,10 @@ pod 'MKSwitch', :git => 'https://github.com/Fushanshui-j/MKSwitch.git', :branch 
 
 ## UIKit 用法
 
+将下方控件创建代码放在控制器的 `viewDidLoad()` 中，导入语句放在文件顶部。
+
 ```swift
+import UIKit
 import MKSwitch
 
 let toggle = MKSwitch(frame: .zero)
@@ -45,6 +62,13 @@ toggle.setOn(true, animated: false)
 toggle.addAction(UIAction { [weak toggle] _ in
     print(toggle?.isOn == true ? "开启" : "关闭")
 }, for: .valueChanged)
+
+view.addSubview(toggle)
+toggle.translatesAutoresizingMaskIntoConstraints = false
+NSLayoutConstraint.activate([
+    toggle.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+    toggle.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+])
 ```
 
 - 用户点击或拖动并改变状态时触发 `.valueChanged` 和 `feedback`。直接设置 `isOn` 或调用 `setOn(_:animated:)` 只更新状态与外观。
